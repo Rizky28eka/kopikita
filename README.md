@@ -1,158 +1,99 @@
-# ☕ CoffeeShop UI - Premium Experience
+<div align="right">
 
-A production-ready, feature-rich Coffee Shop application built with **Flutter**.
+**English** · [Bahasa Indonesia](README.id.md)
 
----
+</div>
 
-## 📌 1. Project Title & Description
+# Kopikita: coffee shop ordering app with rewards
 
-**CoffeeShop UI - Premium Experience** is a Flutter-based mobile application designed to provide a luxurious and intuitive coffee shopping experience. This project goes beyond simple *UI Slicing*, featuring a fully integrated dynamic business logic system.
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](#tech-stack)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)](#tech-stack)
+[![Provider](https://img.shields.io/badge/Provider-5C6BC0?style=flat-square)](#tech-stack)
 
-**Project Goal:**
-To set a new standard for coffee e-commerce applications by focusing on premium aesthetics, silky-smooth animations, and efficient state management.
+Kopikita is a full coffee shop ordering flow. Customers sign in, browse coffees by category, customise size, milk and extra shots, check out with an address and payment method, track the order and collect reward points.
 
----
+**Product form:** a mobile app for Android and iOS with a dark theme. It is a UI study with sample data kept in memory, not a real store.
 
-## 📌 2. Overview / Background
+## Table of contents
 
-Many current coffee applications suffer from rigid and static interfaces. This project was created to address the challenge of building an app that feels "alive" through the use of micro-animations and intelligent transitions.
+- [Screenshots](#screenshots)
+- [Background](#background)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Tech stack](#tech-stack)
+- [Testing](#testing)
+- [Status](#status)
+- [Getting started](#getting-started)
+- [Author](#author)
 
-**The Solution:**
-- Elegant and premium *Dark Mode* interface.
-- Silky smooth navigation using *Hero Animations*.
-- Deep product customization system (Size, Milk Type, Extra Shots).
+## Screenshots
 
----
+|   |
+|---|
+| <img src="https://i.postimg.cc/nzC799GQ/Screenshot-2023-06-26-at-07-10-10.png" alt="Kopikita 1" width="200" /> |
 
-## 📌 3. Features
+## Background
 
-### 🔐 Authentication
-- **Login:** Secure access to user accounts.
-- **Register:** New user registration flow.
-- **Forgot Password:** Account recovery system.
-- **Logout:** Secure exit with navigation stack clearing.
+Coffee orders are full of small choices that change the price. This project keeps those choices, the cart and the order history in one Provider so every screen shows the same totals.
 
-### 🏠 Dashboard & Catalog
-- **Home Catalog:** Curated coffee list with dynamic category tabs.
-- **Real-time Search:** Instant product filtering system.
-- **Category Filtering:** Browse products by coffee types.
+## Features
 
-### 🛒 Order Management
-- **Product Customization:** Select size (S/M/L), milk type (Oat, Almond, etc.), and extra shots.
-- **Dynamic Cart:** Real-time quantity management and automated price calculation.
-- **Checkout Flow:** Integrated checkout with simulated addresses and payment methods.
-- **Order Tracking:** Real-time-like order status monitoring.
+**Account**
+- Login, register, forgot password and logout.
+- Profile editing.
 
-### 👤 User Profile & Loyalty
-- **Profile Management:** Edit user profile details.
-- **Order History:** Comprehensive transaction logs.
-- **Rewards System:** Earn and track loyalty points from every purchase.
-- **Favorites:** Save your preferred brews for quick access.
+**Ordering**
+- Home catalogue with category tabs and search.
+- Coffee detail with size, milk type and extra shots.
+- Cart with quantities and running totals.
+- Checkout with delivery address and payment method, then order success and tracking.
 
----
+**Loyalty**
+- Reward points, favourites and order history.
+- Notifications, FAQ and about pages.
 
-## 📌 4. Tech Stack
+## Architecture
 
-- **Frontend:** [Flutter](https://flutter.dev/) (Main Framework)
-- **State Management:** [Provider](https://pub.dev/packages/provider)
-- **Animations:** [Lottie](https://pub.dev/packages/lottie) & Flutter Hero
-- **Database:** Local Storage Simulation (via CoffeeShopProvider)
-- **Typography:** Google Fonts (Outfit / Inter)
-
----
-
-## 📌 5. System Architecture
-
-This application follows the **Provider Pattern**, separating the Business Logic (*Logic Layer*) from the User Interface (*UI Layer*).
-- **Models:** Data structures for Products, CartItems, and CoffeeOrders.
-- **Providers:** Centralized state control and application logic (Single Source of Truth).
-- **Pages/UI:** Visual components that react to data changes from the Provider.
-
----
-
-## 📌 6. Installation Guide
-
-### Requirements
-- Flutter SDK (Latest version recommended)
-- Dart SDK
-- Android Studio / VS Code
-
-### Step-by-step
-1. **Clone Repo:**
-   ```bash
-   git clone https://github.com/SLicing-CoffeShop-UI/CoffeShop-UI.git
-   ```
-
-2. **Install Dependencies:**
-   ```bash
-   flutter pub get
-   ```
-
-3. **Run Project:**
-   ```bash
-   flutter run
-   ```
-
----
-
-## 📌 7. Usage
-
-**User Flow:**
-1. **Login/Register:** User enters the application.
-2. **Browse:** Discover favorite coffee on the Home or Search pages.
-3. **Customize:** Configure size, milk type, and extra shots.
-4. **Checkout:** Add items to the cart and proceed to payment.
-5. **Track:** Monitor the order status as the barista prepares the coffee.
-
----
-
-## 📌 8. Folder Structure
-
-```text
-lib/
-├── models/         # Data Structures (Coffee, CartItem, CoffeeOrder)
-├── providers/      # Business Logic & State Management
-├── constants.dart  # Color configurations & Design System styles
-├── main.dart       # Application entry point
-└── [pages].dart    # UI Pages collection (Home, Cart, Profile, etc.)
+```mermaid
+flowchart LR
+    U["User"] --> S["Flutter pages"]
+    S --> P["CoffeeShopProvider<br/>cart, orders, points"]
+    P --> D["Sample data in memory"]
 ```
 
----
+## Tech stack
 
-## 📌 9. Screenshots / Demo
+| Layer | Technology |
+| --- | --- |
+| Language and framework | Flutter, Dart (SDK `>=3.0.2 <4.0.0`) |
+| State management | Provider |
+| Interface | Google Fonts |
+| Animation | flutter_sequence_animation, Lottie |
 
-*(Add your images or demo GIFs here)*
-- [Initial UI Preview](https://i.postimg.cc/nzC799GQ/Screenshot-2023-06-26-at-07-10-10.png)
+## Testing
 
----
+No project tests yet. The only test is the counter test that `flutter create` generates, and it does not match this app.
 
-## 📌 10. Roadmap / Future Development
+## Status
 
-- [ ] Firebase Auth integration for real-world authentication.
-- [ ] Online Database implementation (Firestore/Supabase).
-- [ ] Payment Gateway integration (Midtrans/Stripe).
-- [ ] Push Notification system for order updates.
+A UI slicing project for practice and portfolio. Screens run on static sample data: there is no back end, real sign-in or payment, and the code is not production ready.
 
----
+## Getting started
 
-## 📌 11. Contributing
+### Requirements
 
-Contributions are welcome! Please **Fork** this repo, create a new branch, and submit a **Pull Request**. Ensure your code follows Flutter clean code standards.
+- Flutter 3.10 or a later 3.x release (Dart SDK `>=3.0.2 <4.0.0`)
 
----
+### Run
 
-## 📌 12. License
+```bash
+git clone https://github.com/Rizky28eka/kopikita.git
+cd kopikita
+flutter pub get
+flutter run
+```
 
-Distributed under the **MIT License**. See `LICENSE` for more information.
+## Author
 
----
-
-## 📌 13. Author / Credits
-
-**SLicing-CoffeShop-UI**
-- Instagram: [@rzkyhryd._](https://www.instagram.com/rzkyhryd._/)
-- GitHub: [SLicing-CoffeShop-UI](https://github.com/SLicing-CoffeShop-UI)
-
----
-
-<p align="center">Made with ❤️ for the Coffee Lovers Community</p>
+**Rizky Eka Haryadi**  
+[GitHub](https://github.com/Rizky28eka) · [LinkedIn](https://www.linkedin.com/in/rizky28eka/) · [Portfolio](https://heyeka.io)
